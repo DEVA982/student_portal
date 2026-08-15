@@ -51,6 +51,13 @@ Clone the repository and move into the project directory:
 git clone <repository-url>
 cd student_portal
 
+## Execution
+
+Compile the application using a C++17-compatible compiler:
+
+```bash
+g++ -std=c++17 src/main.cpp -o student_portal
+
 ## Project Status
 
 Initial repository setup completed.
