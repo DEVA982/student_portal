@@ -34,6 +34,15 @@ student_portal/
 ├── README.md
 └── .gitignore
 
+## Requirements
+
+Before running the project, ensure the following tools are available:
+
+- Git
+- A C++ compiler supporting C++17 or later
+- A terminal or command-line environment
+- A text editor or IDE such as Visual Studio Code
+
 ## Project Status
 
 Initial repository setup completed.
