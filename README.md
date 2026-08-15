@@ -8,6 +8,17 @@ The Student Portal is a software application designed to organize common student
 
 The project is being developed incrementally to demonstrate practical Git version-control workflows, including branching, merging, file management, history inspection, conflict resolution, and release tagging.
 
+## Features
+
+The portal is planned around the following core capabilities:
+
+- Student authentication and login management
+- Student profile management
+- Dashboard for displaying student information
+- Application and academic information management
+- Configurable user settings
+- Modular source organization for easier maintenance
+
 ## Project Status
 
 Initial repository setup completed.
