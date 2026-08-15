@@ -43,6 +43,14 @@ Before running the project, ensure the following tools are available:
 - A terminal or command-line environment
 - A text editor or IDE such as Visual Studio Code
 
+## Installation
+
+Clone the repository and move into the project directory:
+
+```bash
+git clone <repository-url>
+cd student_portal
+
 ## Project Status
 
 Initial repository setup completed.
