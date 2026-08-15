@@ -26,6 +26,15 @@ bool findStudentById(const vector<Student>& students, int id, Student& result) {
 
     return false;
 }
+void displayAllStudents(const vector<Student>& students) {
+    cout << "\n=== Registered Students ===\n";
+
+    for (const Student& student : students) {
+        cout << student.id << " - "
+             << student.name << " - "
+             << student.department << '\n';
+    }
+}
 
 int main() {
     vector<Student> students = {
@@ -36,9 +45,12 @@ int main() {
 
     cout << "=== Student Portal ===\n";
 
+    displayAllStudents(students);
+
     Student selectedStudent;
 
     if (findStudentById(students, 102, selectedStudent)) {
+        cout << "\n=== Selected Student ===\n";
         displayStudent(selectedStudent);
     } else {
         cout << "Student not found.\n";
