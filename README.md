@@ -19,6 +19,21 @@ The portal is planned around the following core capabilities:
 - Configurable user settings
 - Modular source organization for easier maintenance
 
+## Project Structure
+
+The project is organized into separate directories so that authentication, student information, dashboard functionality, and configuration can be maintained independently.
+
+```text
+student_portal/
+├── src/
+│   ├── auth/
+│   ├── profile/
+│   ├── dashboard/
+│   └── settings/
+├── tests/
+├── README.md
+└── .gitignore
+
 ## Project Status
 
 Initial repository setup completed.
