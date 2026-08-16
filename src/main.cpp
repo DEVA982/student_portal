@@ -10,7 +10,18 @@ struct Student {
     string department;
 };
 
+bool isValidStudent(const Student& student) {
+    return student.id > 0 &&
+           !student.name.empty() &&
+           !student.department.empty();
+}
+
 void displayStudent(const Student& student) {
+    if (!isValidStudent(student)) {
+        cout << "Invalid student record.\n";
+        return;
+    }
+
     cout << "Student ID: " << student.id << '\n';
     cout << "Name: " << student.name << '\n';
     cout << "Department: " << student.department << '\n';
@@ -26,6 +37,7 @@ bool findStudentById(const vector<Student>& students, int id, Student& result) {
 
     return false;
 }
+
 void displayAllStudents(const vector<Student>& students) {
     cout << "\n=== Registered Students ===\n";
 
