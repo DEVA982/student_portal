@@ -27,6 +27,17 @@ bool isStrongPassword(const string& password) {
     return password.length() >= 8;
 }
 
+bool isValidEmail(const string& email) {
+    size_t atPosition = email.find('@');
+    size_t dotPosition = email.find('.', atPosition);
+
+    return atPosition != string::npos &&
+           dotPosition != string::npos &&
+           atPosition > 0 &&
+           dotPosition > atPosition + 1 &&
+           dotPosition < email.length() - 1;
+}
+
 bool authenticate(
     const LoginCredentials& credentials,
     const string& username,
@@ -90,6 +101,10 @@ void displayStudentProfile(const Student& student) {
     cout << "Email: " << student.email << '\n';
     cout << "Status: "
          << (student.enrolled ? "Active" : "Inactive") << '\n';
+
+    cout << "Email validation: "
+         << (isValidEmail(student.email) ? "Valid" : "Invalid")
+         << '\n';
 }
 
 bool findStudentById(
@@ -190,7 +205,6 @@ int main() {
     if (findStudentById(students, 102, selectedStudent)) {
         cout << "\n=== Selected Student ===\n";
         displayStudent(selectedStudent);
-
         displayStudentProfile(selectedStudent);
     } else {
         cout << "Student not found.\n";
