@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <map>
 
 using namespace std;
 
@@ -213,6 +214,23 @@ void displayDashboardOverview(
     cout << "Student records loaded successfully.\n";
 }
 
+void displayDepartmentStatistics(
+    const vector<Student>& students
+) {
+    map<string, int> departmentCount;
+
+    for (const Student& student : students) {
+        departmentCount[student.department]++;
+    }
+
+    cout << "\n=== Department Statistics ===\n";
+
+    for (const auto& entry : departmentCount) {
+        cout << entry.first << ": "
+             << entry.second << " student(s)\n";
+    }
+}
+
 int main() {
     cout << "=== Student Portal ===\n";
 
@@ -252,6 +270,8 @@ int main() {
     };
 
     displayDashboardOverview(students);
+
+    displayDepartmentStatistics(students);
 
     displayAllStudents(students);
 
