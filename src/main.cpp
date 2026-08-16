@@ -107,6 +107,18 @@ void displayStudentProfile(const Student& student) {
          << '\n';
 }
 
+bool updateStudentEmail(
+    Student& student,
+    const string& newEmail
+) {
+    if (!isValidEmail(newEmail)) {
+        return false;
+    }
+
+    student.email = newEmail;
+    return true;
+}
+
 bool findStudentById(
     const vector<Student>& students,
     int id,
@@ -204,8 +216,19 @@ int main() {
 
     if (findStudentById(students, 102, selectedStudent)) {
         cout << "\n=== Selected Student ===\n";
+
         displayStudent(selectedStudent);
         displayStudentProfile(selectedStudent);
+
+        if (updateStudentEmail(
+                selectedStudent,
+                "alex.updated@student.edu")) {
+
+            cout << "\nProfile email updated successfully.\n";
+            displayStudentProfile(selectedStudent);
+        } else {
+            cout << "\nInvalid email. Profile was not updated.\n";
+        }
     } else {
         cout << "Student not found.\n";
     }
