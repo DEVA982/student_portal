@@ -24,10 +24,6 @@ struct PortalSettings {
     bool darkMode;
 };
 
-bool isValidStudent(const Student& s) {
-    return s.id > 0 && !s.name.empty() && !s.department.empty();
-}
-
 bool isStrongPassword(const string& password) {
     return password.length() >= 8;
 }
@@ -48,18 +44,17 @@ bool authenticate(
     const string& username,
     const string& password
 ) {
-    return username == credentials.username &&
-           password == credentials.password &&
+    return credentials.username == username &&
+           credentials.password == password &&
            isStrongPassword(password);
 }
 
 bool loginWithAttempts(
     const LoginCredentials& credentials,
     const string& username,
-    const string& password,
-    int maxAttempts
+    const string& password
 ) {
-    for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+    for (int attempt = 1; attempt <= 3; attempt++) {
         if (authenticate(credentials, username, password)) {
             cout << "Authentication successful on attempt "
                  << attempt << ".\n";
@@ -100,27 +95,8 @@ void displayStudentProfile(const Student& student) {
          << (student.enrolled ? "Active" : "Inactive") << '\n';
 }
 
-bool updateStudentEmail(Student& student, const string& email) {
-    if (!isValidEmail(email)) {
-        return false;
-    }
-
-    student.email = email;
-    return true;
-}
-
-bool updateStudentName(Student& student, const string& name) {
-    if (name.empty()) {
-        return false;
-    }
-
-    student.name = name;
-    return true;
-}
-
 void displayDashboard(const vector<Student>& students) {
     int active = 0;
-
     map<string, int> departments;
 
     for (const Student& student : students) {
@@ -137,72 +113,113 @@ void displayDashboard(const vector<Student>& students) {
     cout << "Departments: " << departments.size() << '\n';
 }
 
-void displayPortalSettings(const PortalSettings& settings) {
+void displayPortalSettings(
+    const PortalSettings& settings
+) {
     cout << "\n=== Portal Settings ===\n";
+
     cout << "Notifications: "
-         << (settings.notificationsEnabled ? "Enabled" : "Disabled")
+         << (settings.notificationsEnabled
+             ? "Enabled"
+             : "Disabled")
          << '\n';
-    cout << "Language: " << settings.language << '\n';
+
+    cout << "Language: "
+         << settings.language << '\n';
+
     cout << "Dark mode: "
-         << (settings.darkMode ? "Enabled" : "Disabled")
+         << (settings.darkMode
+             ? "Enabled"
+             : "Disabled")
          << '\n';
 }
 
-bool changeLanguage(
+void changeDarkMode(
     PortalSettings& settings,
-    const string& language
+    bool enabled
 ) {
-    if (language.empty()) {
-        return false;
-    }
+    settings.darkMode = enabled;
 
-    settings.language = language;
-    return true;
+    cout << "Dark mode preference changed to "
+         << (enabled ? "Enabled" : "Disabled")
+         << ".\n";
 }
 
 int main() {
     cout << "=== Student Portal ===\n";
 
-    LoginCredentials admin{"admin", "portal123"};
+    LoginCredentials admin{
+        "admin",
+        "portal123"
+    };
 
-    if (!loginWithAttempts(admin, "admin", "portal123", 3)) {
+    if (!loginWithAttempts(
+            admin,
+            "admin",
+            "portal123")) {
         cout << "Login failed.\n";
         return 0;
     }
 
     vector<Student> students = {
-        {101, "Sample Student", "Computer Science", true,
-         "sample@student.edu"},
-        {102, "Alex Student", "Information Technology", true,
-         "alex@student.edu"},
-        {103, "Taylor Student", "Software Engineering", false,
-         "taylor@student.edu"}
+        {
+            101,
+            "Sample Student",
+            "Computer Science",
+            true,
+            "sample@student.edu"
+        },
+        {
+            102,
+            "Alex Student",
+            "Information Technology",
+            true,
+            "alex@student.edu"
+        },
+        {
+            103,
+            "Taylor Student",
+            "Software Engineering",
+            false,
+            "taylor@student.edu"
+        }
     };
 
-    PortalSettings settings{false, "English", false};
+    PortalSettings settings{
+        false,
+        "English",
+        false
+    };
 
     displayDashboard(students);
+
     displayPortalSettings(settings);
 
-    if (changeLanguage(settings, "English")) {
-        cout << "Language preference saved.\n";
-    }
+    changeDarkMode(settings, true);
 
     displayPortalSettings(settings);
 
     Student student;
 
-    if (findStudentById(students, 102, student)) {
-        updateStudentEmail(student, "alex.updated@student.edu");
-        updateStudentName(student, "Alex Updated");
-        displayStudentProfile(student);
+    if (findStudentById(
+            students,
+            102,
+            student)) {
+
+        if (isValidEmail(student.email)) {
+            displayStudentProfile(student);
+        }
     }
 
     bool loggedIn = true;
+
     logout(loggedIn);
 
     cout << "Session status: "
-         << (loggedIn ? "Active" : "Inactive") << '\n';
+         << (loggedIn
+             ? "Active"
+             : "Inactive")
+         << '\n';
 
     return 0;
 }
