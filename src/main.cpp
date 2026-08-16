@@ -188,6 +188,17 @@ void displayStudentsByDepartment(
     }
 }
 
+void displayDashboardOverview(
+    const vector<Student>& students
+) {
+    cout << "\n=== Dashboard Overview ===\n";
+    cout << "Total students: "
+         << students.size() << '\n';
+
+    cout << "Portal status: Operational\n";
+    cout << "Student records loaded successfully.\n";
+}
+
 int main() {
     cout << "=== Student Portal ===\n";
 
@@ -226,6 +237,8 @@ int main() {
          "taylor@student.edu"}
     };
 
+    displayDashboardOverview(students);
+
     displayAllStudents(students);
 
     displayStudentsByDepartment(
@@ -244,20 +257,17 @@ int main() {
         if (updateStudentEmail(
                 selectedStudent,
                 "alex.updated@student.edu")) {
-
             cout << "\nProfile email updated successfully.\n";
         }
 
         if (updateStudentName(
                 selectedStudent,
                 "Alex Updated")) {
-
             cout << "Profile name updated successfully.\n";
         }
 
         displayStudentProfile(selectedStudent);
         displayProfileSummary(selectedStudent);
-
     } else {
         cout << "Student not found.\n";
     }
