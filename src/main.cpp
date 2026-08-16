@@ -47,6 +47,26 @@ void displayAllStudents(const vector<Student>& students) {
              << student.department << '\n';
     }
 }
+void displayStudentsByDepartment(
+    const vector<Student>& students,
+    const string& department
+) {
+    cout << "\n=== Students in " << department << " ===\n";
+
+    bool found = false;
+
+    for (const Student& student : students) {
+        if (student.department == department) {
+            cout << student.id << " - "
+                 << student.name << '\n';
+            found = true;
+        }
+    }
+
+    if (!found) {
+        cout << "No students found in this department.\n";
+    }
+}
 
 int main() {
     vector<Student> students = {
@@ -58,6 +78,7 @@ int main() {
     cout << "=== Student Portal ===\n";
 
     displayAllStudents(students);
+    displayStudentsByDepartment(students, "Computer Science");
 
     Student selectedStudent;
 
