@@ -11,10 +11,24 @@ struct Student {
     bool enrolled;
 };
 
+struct LoginCredentials {
+    string username;
+    string password;
+};
+
 bool isValidStudent(const Student& student) {
     return student.id > 0 &&
            !student.name.empty() &&
            !student.department.empty();
+}
+
+bool authenticate(
+    const LoginCredentials& credentials,
+    const string& username,
+    const string& password
+) {
+    return credentials.username == username &&
+           credentials.password == password;
 }
 
 void displayStudent(const Student& student) {
@@ -30,7 +44,11 @@ void displayStudent(const Student& student) {
          << (student.enrolled ? "Active" : "Inactive") << '\n';
 }
 
-bool findStudentById(const vector<Student>& students, int id, Student& result) {
+bool findStudentById(
+    const vector<Student>& students,
+    int id,
+    Student& result
+) {
     for (const Student& student : students) {
         if (student.id == id) {
             result = student;
@@ -48,7 +66,8 @@ void displayAllStudents(const vector<Student>& students) {
         cout << student.id << " - "
              << student.name << " - "
              << student.department << " - "
-             << (student.enrolled ? "Active" : "Inactive") << '\n';
+             << (student.enrolled ? "Active" : "Inactive")
+             << '\n';
     }
 }
 
@@ -74,18 +93,36 @@ void displayStudentsByDepartment(
 }
 
 int main() {
+
+    cout << "=== Student Portal ===\n";
+
+    // Login
+    LoginCredentials admin{"admin", "portal123"};
+
+    if (authenticate(admin, "admin", "portal123")) {
+        cout << "Login successful.\n";
+    } else {
+        cout << "Login failed.\n";
+        return 0;
+    }
+
+    // Student records
     vector<Student> students = {
         {101, "Sample Student", "Computer Science", true},
         {102, "Alex Student", "Information Technology", true},
         {103, "Taylor Student", "Software Engineering", false}
     };
 
-    cout << "=== Student Portal ===\n";
-
+    // Display all students
     displayAllStudents(students);
 
-    displayStudentsByDepartment(students, "Computer Science");
+    // Filter by department
+    displayStudentsByDepartment(
+        students,
+        "Computer Science"
+    );
 
+    // Find a specific student
     Student selectedStudent;
 
     if (findStudentById(students, 102, selectedStudent)) {
