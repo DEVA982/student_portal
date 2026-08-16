@@ -119,6 +119,18 @@ bool updateStudentEmail(
     return true;
 }
 
+bool updateStudentName(
+    Student& student,
+    const string& newName
+) {
+    if (newName.empty()) {
+        return false;
+    }
+
+    student.name = newName;
+    return true;
+}
+
 void displayProfileSummary(const Student& student) {
     cout << "\n=== Profile Summary ===\n";
     cout << "Student: " << student.name << '\n';
@@ -234,12 +246,18 @@ int main() {
                 "alex.updated@student.edu")) {
 
             cout << "\nProfile email updated successfully.\n";
-            displayStudentProfile(selectedStudent);
-        } else {
-            cout << "\nInvalid email. Profile was not updated.\n";
         }
 
+        if (updateStudentName(
+                selectedStudent,
+                "Alex Updated")) {
+
+            cout << "Profile name updated successfully.\n";
+        }
+
+        displayStudentProfile(selectedStudent);
         displayProfileSummary(selectedStudent);
+
     } else {
         cout << "Student not found.\n";
     }
