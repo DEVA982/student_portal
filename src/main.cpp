@@ -8,6 +8,7 @@ struct Student {
     int id;
     string name;
     string department;
+    bool enrolled;
 };
 
 bool isValidStudent(const Student& student) {
@@ -25,6 +26,8 @@ void displayStudent(const Student& student) {
     cout << "Student ID: " << student.id << '\n';
     cout << "Name: " << student.name << '\n';
     cout << "Department: " << student.department << '\n';
+    cout << "Enrollment: "
+         << (student.enrolled ? "Active" : "Inactive") << '\n';
 }
 
 bool findStudentById(const vector<Student>& students, int id, Student& result) {
@@ -44,9 +47,11 @@ void displayAllStudents(const vector<Student>& students) {
     for (const Student& student : students) {
         cout << student.id << " - "
              << student.name << " - "
-             << student.department << '\n';
+             << student.department << " - "
+             << (student.enrolled ? "Active" : "Inactive") << '\n';
     }
 }
+
 void displayStudentsByDepartment(
     const vector<Student>& students,
     const string& department
@@ -70,14 +75,15 @@ void displayStudentsByDepartment(
 
 int main() {
     vector<Student> students = {
-        {101, "Sample Student", "Computer Science"},
-        {102, "Alex Student", "Information Technology"},
-        {103, "Taylor Student", "Software Engineering"}
+        {101, "Sample Student", "Computer Science", true},
+        {102, "Alex Student", "Information Technology", true},
+        {103, "Taylor Student", "Software Engineering", false}
     };
 
     cout << "=== Student Portal ===\n";
 
     displayAllStudents(students);
+
     displayStudentsByDepartment(students, "Computer Science");
 
     Student selectedStudent;
