@@ -95,22 +95,36 @@ void displayStudentProfile(const Student& student) {
          << (student.enrolled ? "Active" : "Inactive") << '\n';
 }
 
-void displayDashboard(const vector<Student>& students) {
+void displayDashboard(
+    const vector<Student>& students
+) {
     int active = 0;
+    int inactive = 0;
+
     map<string, int> departments;
 
     for (const Student& student : students) {
         if (student.enrolled) {
             active++;
+        } else {
+            inactive++;
         }
 
         departments[student.department]++;
     }
 
     cout << "\n=== Dashboard ===\n";
-    cout << "Total students: " << students.size() << '\n';
-    cout << "Active students: " << active << '\n';
-    cout << "Departments: " << departments.size() << '\n';
+    cout << "Total students: "
+         << students.size() << '\n';
+
+    cout << "Active students: "
+         << active << '\n';
+
+    cout << "Inactive students: "
+         << inactive << '\n';
+
+    cout << "Departments: "
+         << departments.size() << '\n';
 }
 
 void displayPortalSettings(
@@ -134,15 +148,53 @@ void displayPortalSettings(
          << '\n';
 }
 
-void changeDarkMode(
+void displaySettingsSummary(
+    const PortalSettings& settings
+) {
+    int enabledOptions = 0;
+
+    if (settings.notificationsEnabled) {
+        enabledOptions++;
+    }
+
+    if (settings.darkMode) {
+        enabledOptions++;
+    }
+
+    cout << "\n=== Settings Summary ===\n";
+
+    cout << "Total configurable options: 3\n";
+
+    cout << "Enabled options: "
+         << enabledOptions << '\n';
+
+    cout << "Language: "
+         << settings.language << '\n';
+
+    cout << "Settings status: Ready\n";
+}
+
+void updateLanguage(
+    PortalSettings& settings,
+    const string& language
+) {
+    if (!language.empty()) {
+        settings.language = language;
+    }
+}
+
+void updateNotifications(
+    PortalSettings& settings,
+    bool enabled
+) {
+    settings.notificationsEnabled = enabled;
+}
+
+void updateDarkMode(
     PortalSettings& settings,
     bool enabled
 ) {
     settings.darkMode = enabled;
-
-    cout << "Dark mode preference changed to "
-         << (enabled ? "Enabled" : "Disabled")
-         << ".\n";
 }
 
 int main() {
@@ -157,6 +209,7 @@ int main() {
             admin,
             "admin",
             "portal123")) {
+
         cout << "Login failed.\n";
         return 0;
     }
@@ -186,18 +239,20 @@ int main() {
     };
 
     PortalSettings settings{
-        false,
+        true,
         "English",
-        false
+        true
     };
 
     displayDashboard(students);
 
     displayPortalSettings(settings);
 
-    changeDarkMode(settings, true);
+    updateLanguage(settings, "English");
+    updateNotifications(settings, true);
+    updateDarkMode(settings, true);
 
-    displayPortalSettings(settings);
+    displaySettingsSummary(settings);
 
     Student student;
 
