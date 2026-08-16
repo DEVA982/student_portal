@@ -119,6 +119,15 @@ bool updateStudentEmail(
     return true;
 }
 
+void displayProfileSummary(const Student& student) {
+    cout << "\n=== Profile Summary ===\n";
+    cout << "Student: " << student.name << '\n';
+    cout << "Department: " << student.department << '\n';
+    cout << "Account status: "
+         << (student.enrolled ? "Active" : "Inactive") << '\n';
+    cout << "Contact: " << student.email << '\n';
+}
+
 bool findStudentById(
     const vector<Student>& students,
     int id,
@@ -229,6 +238,8 @@ int main() {
         } else {
             cout << "\nInvalid email. Profile was not updated.\n";
         }
+
+        displayProfileSummary(selectedStudent);
     } else {
         cout << "Student not found.\n";
     }
