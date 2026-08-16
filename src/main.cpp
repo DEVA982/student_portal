@@ -18,6 +18,12 @@ struct LoginCredentials {
     string password;
 };
 
+struct PortalSettings {
+    bool notificationsEnabled;
+    string language;
+    bool darkMode;
+};
+
 bool isValidStudent(const Student& student) {
     return student.id > 0 &&
            !student.name.empty() &&
@@ -204,14 +210,10 @@ void displayDashboardOverview(
     }
 
     cout << "\n=== Dashboard Overview ===\n";
-    cout << "Total students: "
-         << students.size() << '\n';
-    cout << "Active students: "
-         << activeStudents << '\n';
-    cout << "Inactive students: "
-         << inactiveStudents << '\n';
+    cout << "Total students: " << students.size() << '\n';
+    cout << "Active students: " << activeStudents << '\n';
+    cout << "Inactive students: " << inactiveStudents << '\n';
     cout << "Portal status: Operational\n";
-    cout << "Student records loaded successfully.\n";
 }
 
 void displayDepartmentStatistics(
@@ -282,6 +284,17 @@ void displayDashboardSummary(
     cout << "Departments: " << departmentCount.size() << '\n';
 }
 
+void displayPortalSettings(const PortalSettings& settings) {
+    cout << "\n=== Portal Settings ===\n";
+    cout << "Notifications: "
+         << (settings.notificationsEnabled ? "Enabled" : "Disabled")
+         << '\n';
+    cout << "Language: " << settings.language << '\n';
+    cout << "Dark mode: "
+         << (settings.darkMode ? "Enabled" : "Disabled")
+         << '\n';
+}
+
 int main() {
     cout << "=== Student Portal ===\n";
 
@@ -320,13 +333,18 @@ int main() {
          "taylor@student.edu"}
     };
 
+    PortalSettings settings{
+        true,
+        "English",
+        false
+    };
+
     displayDashboardOverview(students);
-
     displayDepartmentStatistics(students);
-
     displayDashboardStatus(students);
-
     displayDashboardSummary(students);
+
+    displayPortalSettings(settings);
 
     displayAllStudents(students);
 
@@ -343,22 +361,18 @@ int main() {
         displayStudent(selectedStudent);
         displayStudentProfile(selectedStudent);
 
-        if (updateStudentEmail(
-                selectedStudent,
-                "alex.updated@student.edu")) {
-            cout << "\nProfile email updated successfully.\n";
-        }
+        updateStudentEmail(
+            selectedStudent,
+            "alex.updated@student.edu"
+        );
 
-        if (updateStudentName(
-                selectedStudent,
-                "Alex Updated")) {
-            cout << "Profile name updated successfully.\n";
-        }
+        updateStudentName(
+            selectedStudent,
+            "Alex Updated"
+        );
 
         displayStudentProfile(selectedStudent);
         displayProfileSummary(selectedStudent);
-    } else {
-        cout << "Student not found.\n";
     }
 
     logout(loggedIn);
