@@ -35,6 +35,28 @@ bool authenticate(
            credentials.password == password;
 }
 
+bool loginWithAttempts(
+    const LoginCredentials& credentials,
+    const string& username,
+    const string& password,
+    int maxAttempts
+) {
+    int attempts = 0;
+
+    while (attempts < maxAttempts) {
+        attempts++;
+
+        if (authenticate(credentials, username, password)) {
+            cout << "Authentication successful on attempt "
+                 << attempts << ".\n";
+            return true;
+        }
+    }
+
+    cout << "Maximum login attempts exceeded.\n";
+    return false;
+}
+
 void displayStudent(const Student& student) {
     if (!isValidStudent(student)) {
         cout << "Invalid student record.\n";
@@ -104,7 +126,7 @@ int main() {
     string username = "admin";
     string password = "portal123";
 
-    if (authenticate(admin, username, password)) {
+    if (loginWithAttempts(admin, username, password, 3)) {
         cout << "Login successful.\n";
     } else {
         cout << "Login failed.\n";
