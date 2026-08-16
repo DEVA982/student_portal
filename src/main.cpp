@@ -231,6 +231,32 @@ void displayDepartmentStatistics(
     }
 }
 
+void displayDashboardStatus(
+    const vector<Student>& students
+) {
+    bool allRecordsValid = true;
+
+    for (const Student& student : students) {
+        if (!isValidStudent(student)) {
+            allRecordsValid = false;
+            break;
+        }
+    }
+
+    cout << "\n=== Dashboard Status ===\n";
+
+    if (students.empty()) {
+        cout << "Status: Warning\n";
+        cout << "Message: No student records available.\n";
+    } else if (allRecordsValid) {
+        cout << "Status: Healthy\n";
+        cout << "Message: All student records are valid.\n";
+    } else {
+        cout << "Status: Warning\n";
+        cout << "Message: Invalid student records detected.\n";
+    }
+}
+
 int main() {
     cout << "=== Student Portal ===\n";
 
@@ -272,6 +298,8 @@ int main() {
     displayDashboardOverview(students);
 
     displayDepartmentStatistics(students);
+
+    displayDashboardStatus(students);
 
     displayAllStudents(students);
 
