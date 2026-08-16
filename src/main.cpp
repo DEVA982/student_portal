@@ -27,6 +27,10 @@ bool authenticate(
     const string& username,
     const string& password
 ) {
+    if (username.empty() || password.empty()) {
+        return false;
+    }
+
     return credentials.username == username &&
            credentials.password == password;
 }
@@ -93,36 +97,33 @@ void displayStudentsByDepartment(
 }
 
 int main() {
-
     cout << "=== Student Portal ===\n";
 
-    // Login
     LoginCredentials admin{"admin", "portal123"};
 
-    if (authenticate(admin, "admin", "portal123")) {
+    string username = "admin";
+    string password = "portal123";
+
+    if (authenticate(admin, username, password)) {
         cout << "Login successful.\n";
     } else {
         cout << "Login failed.\n";
         return 0;
     }
 
-    // Student records
     vector<Student> students = {
         {101, "Sample Student", "Computer Science", true},
         {102, "Alex Student", "Information Technology", true},
         {103, "Taylor Student", "Software Engineering", false}
     };
 
-    // Display all students
     displayAllStudents(students);
 
-    // Filter by department
     displayStudentsByDepartment(
         students,
         "Computer Science"
     );
 
-    // Find a specific student
     Student selectedStudent;
 
     if (findStudentById(students, 102, selectedStudent)) {
