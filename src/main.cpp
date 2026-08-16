@@ -284,14 +284,32 @@ void displayDashboardSummary(
     cout << "Departments: " << departmentCount.size() << '\n';
 }
 
-void displayPortalSettings(const PortalSettings& settings) {
+void displayPortalSettings(
+    const PortalSettings& settings
+) {
     cout << "\n=== Portal Settings ===\n";
     cout << "Notifications: "
-         << (settings.notificationsEnabled ? "Enabled" : "Disabled")
-         << '\n';
-    cout << "Language: " << settings.language << '\n';
+         << (settings.notificationsEnabled
+             ? "Enabled"
+             : "Disabled") << '\n';
+
+    cout << "Language: "
+         << settings.language << '\n';
+
     cout << "Dark mode: "
-         << (settings.darkMode ? "Enabled" : "Disabled")
+         << (settings.darkMode
+             ? "Enabled"
+             : "Disabled") << '\n';
+}
+
+void updateNotificationPreference(
+    PortalSettings& settings,
+    bool enabled
+) {
+    settings.notificationsEnabled = enabled;
+
+    cout << "\nNotification preference changed to: "
+         << (enabled ? "Enabled" : "Disabled")
          << '\n';
 }
 
@@ -343,6 +361,10 @@ int main() {
     displayDepartmentStatistics(students);
     displayDashboardStatus(students);
     displayDashboardSummary(students);
+
+    displayPortalSettings(settings);
+
+    updateNotificationPreference(settings, false);
 
     displayPortalSettings(settings);
 
