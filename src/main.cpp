@@ -191,10 +191,24 @@ void displayStudentsByDepartment(
 void displayDashboardOverview(
     const vector<Student>& students
 ) {
+    int activeStudents = 0;
+    int inactiveStudents = 0;
+
+    for (const Student& student : students) {
+        if (student.enrolled) {
+            activeStudents++;
+        } else {
+            inactiveStudents++;
+        }
+    }
+
     cout << "\n=== Dashboard Overview ===\n";
     cout << "Total students: "
          << students.size() << '\n';
-
+    cout << "Active students: "
+         << activeStudents << '\n';
+    cout << "Inactive students: "
+         << inactiveStudents << '\n';
     cout << "Portal status: Operational\n";
     cout << "Student records loaded successfully.\n";
 }
