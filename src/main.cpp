@@ -9,6 +9,7 @@ struct Student {
     string name;
     string department;
     bool enrolled;
+    string email;
 };
 
 struct LoginCredentials {
@@ -78,6 +79,16 @@ void displayStudent(const Student& student) {
     cout << "Name: " << student.name << '\n';
     cout << "Department: " << student.department << '\n';
     cout << "Enrollment: "
+         << (student.enrolled ? "Active" : "Inactive") << '\n';
+}
+
+void displayStudentProfile(const Student& student) {
+    cout << "\n=== Student Profile ===\n";
+    cout << "ID: " << student.id << '\n';
+    cout << "Name: " << student.name << '\n';
+    cout << "Department: " << student.department << '\n';
+    cout << "Email: " << student.email << '\n';
+    cout << "Status: "
          << (student.enrolled ? "Active" : "Inactive") << '\n';
 }
 
@@ -157,9 +168,14 @@ int main() {
     cout << "Login successful.\n";
 
     vector<Student> students = {
-        {101, "Sample Student", "Computer Science", true},
-        {102, "Alex Student", "Information Technology", true},
-        {103, "Taylor Student", "Software Engineering", false}
+        {101, "Sample Student", "Computer Science", true,
+         "sample@student.edu"},
+
+        {102, "Alex Student", "Information Technology", true,
+         "alex@student.edu"},
+
+        {103, "Taylor Student", "Software Engineering", false,
+         "taylor@student.edu"}
     };
 
     displayAllStudents(students);
@@ -174,6 +190,8 @@ int main() {
     if (findStudentById(students, 102, selectedStudent)) {
         cout << "\n=== Selected Student ===\n";
         displayStudent(selectedStudent);
+
+        displayStudentProfile(selectedStudent);
     } else {
         cout << "Student not found.\n";
     }
