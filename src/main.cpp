@@ -57,6 +57,11 @@ bool loginWithAttempts(
     return false;
 }
 
+void logout(bool& loggedIn) {
+    loggedIn = false;
+    cout << "User logged out successfully.\n";
+}
+
 void displayStudent(const Student& student) {
     if (!isValidStudent(student)) {
         cout << "Invalid student record.\n";
@@ -126,12 +131,19 @@ int main() {
     string username = "admin";
     string password = "portal123";
 
-    if (loginWithAttempts(admin, username, password, 3)) {
-        cout << "Login successful.\n";
-    } else {
+    bool loggedIn = loginWithAttempts(
+        admin,
+        username,
+        password,
+        3
+    );
+
+    if (!loggedIn) {
         cout << "Login failed.\n";
         return 0;
     }
+
+    cout << "Login successful.\n";
 
     vector<Student> students = {
         {101, "Sample Student", "Computer Science", true},
@@ -154,6 +166,11 @@ int main() {
     } else {
         cout << "Student not found.\n";
     }
+
+    logout(loggedIn);
+
+    cout << "Session status: "
+         << (loggedIn ? "Active" : "Inactive") << '\n';
 
     return 0;
 }
