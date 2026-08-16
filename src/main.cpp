@@ -257,6 +257,31 @@ void displayDashboardStatus(
     }
 }
 
+void displayDashboardSummary(
+    const vector<Student>& students
+) {
+    int activeStudents = 0;
+    int inactiveStudents = 0;
+
+    map<string, int> departmentCount;
+
+    for (const Student& student : students) {
+        if (student.enrolled) {
+            activeStudents++;
+        } else {
+            inactiveStudents++;
+        }
+
+        departmentCount[student.department]++;
+    }
+
+    cout << "\n=== Dashboard Summary ===\n";
+    cout << "Total students: " << students.size() << '\n';
+    cout << "Active students: " << activeStudents << '\n';
+    cout << "Inactive students: " << inactiveStudents << '\n';
+    cout << "Departments: " << departmentCount.size() << '\n';
+}
+
 int main() {
     cout << "=== Student Portal ===\n";
 
@@ -300,6 +325,8 @@ int main() {
     displayDepartmentStatistics(students);
 
     displayDashboardStatus(students);
+
+    displayDashboardSummary(students);
 
     displayAllStudents(students);
 
