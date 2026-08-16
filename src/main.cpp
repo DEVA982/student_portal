@@ -22,12 +22,18 @@ bool isValidStudent(const Student& student) {
            !student.department.empty();
 }
 
+bool isStrongPassword(const string& password) {
+    return password.length() >= 8;
+}
+
 bool authenticate(
     const LoginCredentials& credentials,
     const string& username,
     const string& password
 ) {
-    if (username.empty() || password.empty()) {
+    if (username.empty() ||
+        password.empty() ||
+        !isStrongPassword(password)) {
         return false;
     }
 
@@ -130,6 +136,11 @@ int main() {
 
     string username = "admin";
     string password = "portal123";
+
+    if (!isStrongPassword(password)) {
+        cout << "Password does not meet minimum requirements.\n";
+        return 0;
+    }
 
     bool loggedIn = loginWithAttempts(
         admin,
